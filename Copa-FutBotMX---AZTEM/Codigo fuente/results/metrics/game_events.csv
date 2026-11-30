@@ -1,0 +1,5 @@
+frame,tiempo,evento,robot_implicado,equipo,detalles
+2784,111.36,Control de Balon,2,Equipo A,Robot 2 dominó la pelota libre
+2801,112.04,Tiro a Gol / Despeje,2,Equipo A,Disparo potente del Robot 2 a 139.8 cm/s
+2811,112.44,Tiro a Gol / Despeje,2,Equipo A,Disparo potente del Robot 2 a 63.2 cm/s
+2937,117.48,Control de Balon,1,Equipo A,Robot 1 dominó la pelota libre

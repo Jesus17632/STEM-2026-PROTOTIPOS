@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+torcs_training_env/
+*.csv
+*.pth
