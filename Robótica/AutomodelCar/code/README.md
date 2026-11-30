@@ -1,26 +1,26 @@
-# AutoModelCar — Navegación Autónoma, Visión por Computadora y Simulación en TORCS
+# AutoModelCar — Navegación Autónoma, Visión por Computadora y Simulación
 
-Este repositorio agrupa los módulos desarrollados para navegación autónoma, percepción y simulación vehicular en el proyecto **AutoModelCar**. El trabajo abarca desde la validación inicial en **Gazebo** y **ROS 2** con visión clásica, hasta la detección de señales de alto con **YOLOv8** y el entrenamiento de un agente de conducción autónoma en **TORCS** con **PyTorch**.
+Este repositorio agrupa los módulos desarrollados para navegación autónoma y simulación vehicular en el proyecto **AutoModelCar**. El trabajo abarca desde la simulación en **Gazebo** y **ROS 2** con visión clásica, hasta la detección de señales de alto con **YOLOv8** y el entrenamiento de un modelo de conducción en **TORCS**
 
 ---
 
 ## 1. Estructura del Repositorio
 
 ```text
-├── project-automodelcar-v1-main/    # Simulación en Gazebo, pista JPG y seguimiento de carril en ROS 2
+├── project-automodelcar-v1-main/    # Simulación en Gazebo
 ├── project-yolo-stop-sign-main/     # Detector YOLOv8 entrenado con 10k imágenes (Roboflow) para señales de alto
-└── project-torcs-training-main/     # Entrenamiento y control autónomo en TORCS con PyTorch
+└── project-torcs-training-main/     # Entrenamiento y control autónomo en TORCS
 ```
 
 ---
 
 ## 2. Simulación en Gazebo y Visión Clásica (`project-automodelcar-v1-main`)
 
-Primera etapa enfocada en validar el movimiento del vehículo y el seguimiento de carril dentro de un entorno simulado controlado antes de pasar a redes neuronales.
+Primera etapa enfocada en validar el movimiento del vehículo y el seguimiento de carril dentro de un entorno simulado.
 
 ### Entorno y ROS 2
-- **Pista desde imagen JPG:** Se cargó una imagen `.jpg` directamente como textura de pista dentro de un mundo de Gazebo para probar trazados, curvas y carriles sin modelar geometrías 3D complejas.
-- **Nodos ROS 2:** Suscripción a los tópicos de cámara del vehículo simulado y publicación de comandos de dirección y velocidad.
+- **Pista :** Se cargó una imagen `.jpg` directamente como textura de pista dentro de un mundo de Gazebo para probar trazados, curvas y carriles sin modelar geometrías 3D complejas.
+- **Nodos ROS 2:** Suscripción a los tópicos de cámara del vehículo simulado y publicación de comandos.
 
 ### Pipeline de Visión Clásica
 1. **Región de Interés (ROI):** Recorte de la sección inferior de la imagen para enfocarse únicamente en la pista y descartar el fondo.
@@ -32,7 +32,7 @@ Primera etapa enfocada en validar el movimiento del vehículo y el seguimiento d
 
 ## 3. Detección de Señales de Alto con YOLOv8 (`project-yolo-stop-sign-main`)
 
-Módulo de percepción basado en aprendizaje profundo para identificar señales de alto (`Stop Sign`) en tiempo real.
+Módulo para identificar señales de alto (`Stop Sign`) en tiempo real.
 
 - **Dataset:** Conjunto de **10,000 imágenes** etiquetadas y preparadas en **Roboflow**, incluyendo variaciones de escala, iluminación y perspectiva.
 - **Modelo:** **YOLOv8** entrenado para detectar la señal de alto y estimar su proximidad mediante el tamaño de la caja delimitadora (*bounding box*) en escena.
@@ -44,7 +44,7 @@ Módulo de percepción basado en aprendizaje profundo para identificar señales 
 Etapa más compleja del proyecto, enfocada en entrenar y probar un agente de conducción autónoma dentro del simulador de carreras **TORCS** (*The Open Racing Car Simulator*) utilizando **PyTorch**.
 
 ### Arquitectura y Funcionamiento
-- **Conexión Simulador–Agente:** Comunicación en tiempo real entre TORCS y los scripts en Python para leer el estado del vehículo (posición lateral en pista, ángulo respecto al eje, velocidad y sensores de distancia) e imagen de cámara.
+- **Conexión Simulador–Agente:** Comunicación en tiempo real entre TORCS y los scripts en Python para leer el estado del vehículo (posición lateral en pista, ángulo respecto al eje, velocidad y sensores de distancia).
 - **Modelo Neuronal (PyTorch):** Red neuronal entrenada mediante aprendizaje por imitación (*Behavioral Cloning*) a partir de recorridos de referencia en pista.
 - **Salidas Continuas:** Predicción simultánea de tres comandos normalizados para controlar el vehículo:
   - `steer`: Dirección $[-1, 1]$.
