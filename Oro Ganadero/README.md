@@ -1,6 +1,6 @@
-# ResiApp — Clasificación On-Device y Marketplace de Economía Circular para Residuos Ganaderos
+# Oro Ganadero — Clasificación On-Device.
 
-Aplicación nativa para iOS desarrollada en **SwiftUI** orientada a la valorización de estiércol bovino en México. El sistema combina visión por computadora (**Apple Vision** + **CoreImage**) y modelos de lenguaje en el dispositivo (**Apple Intelligence / Foundation Models**) para estimar humedad, volumen y aptitud orgánica de pilas de estiércol en tiempo real, conectando a productores ganaderos con compradores y plantas de tratamiento mediante un marketplace geolocalizado.
+Aplicación nativa para iOS desarrollada en **SwiftUI** orientada a la valorización de estiércol. El sistema combina visión por computadora (**Apple Vision** + **CoreImage**) y modelos de lenguaje en el dispositivo (**Apple Intelligence / Foundation Models**) para estimar humedad, volumen y aptitud orgánica de pilas de estiércol en tiempo real, conectando a productores ganaderos con compradores y plantas de tratamiento.
 
 ---
 
@@ -17,7 +17,7 @@ El flujo de captura, inferencia y publicación se estructura en cuatro capas des
    - Ejecuta `VNClassifyImageRequest` para extraer hasta 8 etiquetas semánticas con confianza $> 0.20$.
    - Calcula el color dominante mediante el filtro `CIAreaAverage` reducido a un mapa de bits RGBA8 de $1 \times 1$ píxel, clasificando luminosidad (`muy oscuro` $< 60$, `oscuro` `60..<110`, `medio` `110..<170`, `claro` `170..<220`, `muy claro` $\ge 220$) y tonalidad (`marrón/anaranjado`, `gris`, etc.), junto con resolución y relación de aspecto.
 
-3. **Inferencia Multimodal On-Device (`AppleIntelligenceClassifier.swift`)**
+3. **Inferencia On-Device (`AppleIntelligenceClassifier.swift`)**
    - Verifica la disponibilidad de `SystemLanguageModel.default` manejando estados de incompatibilidad de hardware (`.deviceNotEligible`), desactivación (`.appleIntelligenceNotEnabled`) o descarga pendiente (`.modelNotReady`).
    - Utiliza `LanguageModelSession` con generación estructurada (`session.respond(to: prompt, generating: ManureClassification.self)`) bajo reglas agronómicas específicas:
      - **Humedad (`humedadPct`):** Fresco/reciente ($< 48\text{ h}$, marrón muy oscuro y brillante) $\rightarrow 75\text{–}85\%$; semicompostado ($1\text{–}4\text{ semanas}$, marrón medio mate) $\rightarrow 45\text{–}65\%$; maduro/seco ($> 1\text{ mes}$, claro/grisáceo y quebradizo) $\rightarrow 15\text{–}35\%$.
@@ -43,7 +43,7 @@ El flujo de captura, inferencia y publicación se estructura en cuatro capas des
 | Archivo | Responsabilidad Principal | Frameworks Clave |
 | :--- | :--- | :--- |
 | `CapturaViewModel.swift` | Control de `AVCaptureSession`, debounce de detección, watchdog de cuadros y ciclo de vida de análisis/publicación. | `AVFoundation`, `SwiftData`, `CoreLocation`, `CoreVideo` |
-| `VisionFeatureExtractor.swift` | Clasificación semántica con Vision y extracción de color dominante promedio mediante `CIAreaAverage`. | `Vision`, `CoreImage`, `UIKit`, `os.log` |
+| `VisionFeatureExtractor.swift` | Clasificación con Vision y extracción de color dominante promedio mediante `CIAreaAverage`. | `Vision`, `CoreImage`, `UIKit`, `os.log` |
 | `AppleIntelligenceClassifier.swift` | Validación de disponibilidad de Apple Intelligence, prompt agronómico y generación estructurada con timeout. | `FoundationModels`, `os.log` |
 | `CameraPicker.swift` | Adaptador `GalleryPicker` (`UIViewControllerRepresentable`) para análisis de imágenes desde fototeca. | `SwiftUI`, `UIKit` |
 | `BuyerProfile.swift` | Modelo de datos persistente para compradores, ubicación geográfica y fotografía de perfil externa. | `SwiftData`, `Foundation` |
