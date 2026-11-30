@@ -1,6 +1,6 @@
 # NetExplorers
 
-Aplicación web interactiva de 10 niveles diseñada para explicar conceptos básicos de redes de computadoras e infraestructura de internet a niños de 5 a 9 años. El proyecto fue desarrollado para el **Future Tech Explorers Challenge** de IEEE, competencia internacional con más de 470 propuestas de 39 países enfocada en acercar áreas tecnológicas a público infantil y juvenil.
+Aplicación web interactiva de 10 niveles diseñada para explicar conceptos básicos de redes e infraestructura de internet a niños de 5 a 9 años. El proyecto fue desarrollado para el **Future Tech Explorers Challenge** de IEEE, competencia internacional con más de 470 propuestas de 39 países enfocada en acercar áreas tecnológicas a público infantil y juvenil.
 
 Demo en línea: https://net-explorers.vercel.app/
 
@@ -8,15 +8,15 @@ Demo en línea: https://net-explorers.vercel.app/
 
 ## 1. Descripción del Proyecto
 
-NetExplorers plantea un entorno de rompecabezas donde el usuario asume el rol de constructor de redes. En cada nivel debe ensamblar y orientar distintos elementos de conexión (cables de red, routers, conexiones inalámbricas y componentes de protección) para establecer una ruta física funcional entre un punto de origen y un destino.
+NetExplorers plantea un entorno de rompecabezas donde el usuario asume el rol de constructor de redes. En cada nivel debe ensamblar y orientar distintos elementos de conexión para establecer una ruta física funcional entre un punto de origen y un destino.
 
 Una vez que la conexión cumple con la topología esperada, el sistema valida el circuito y ejecuta una animación en tiempo real que muestra el desplazamiento de los paquetes de datos a través del recorrido construido.
 
 ### Enfoque pedagógico
 
-- **Representación tangible de la red:** Muestra que el envío de información requiere infraestructura física continua (cables, nodos y enrutadores) y no ocurre de forma abstracta.
+- **Representación de la red:** Muestra que el envío de información requiere infraestructura física continua y no ocurre de forma abstracta.
 - **Aprendizaje por iteración:** El jugador puede rotar piezas, arrastrar componentes faltantes y probar la conexión sin penalizaciones. Si la ruta está incompleta o mal orientada, el paquete no avanza y el nivel permanece abierto hasta corregir el circuito.
-- **Retroalimentación visual y sonora:** Los conductores cambian de estado al energizarse y se incluyen efectos de sonido para confirmar acciones y validar el paso de datos.
+- **Retroalimentación visual y sonora:** Los conductores cambian de estado al energizarse y se incluyen efectos para confirmar el paso de datos.
 
 ---
 
@@ -39,7 +39,7 @@ El juego consta de 10 niveles progresivos. El avance se almacena localmente en e
 
 ---
 
-## 3. Arquitectura Técnica
+## 3. Arquitectura
 
 El proyecto está implementado sin frameworks pesados, utilizando únicamente **HTML5, CSS3 y JavaScript (ES6+)** para asegurar compatibilidad en computadoras, tabletas y teléfonos móviles.
 
